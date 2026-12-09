@@ -14,7 +14,7 @@ async fn run() {
     let (device, queue) = adapter.request_device(&DeviceDescriptor::default()).await
         .expect("Failed to get device");
 
-    let shader = device.create_shader_module(wgpu::include_wgsl!(env!("SHADER_WGSL_PATH")));
+    let shader = device.create_shader_module(wgpu::include_wgsl!(env!("SINGLE_ARRAY_SHADER_WGSL_PATH")));
     
     let bind_group_layout = device.create_bind_group_layout(
         &wgpu::BindGroupLayoutDescriptor {

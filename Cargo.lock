@@ -521,6 +521,32 @@ dependencies = [
 ]
 
 [[package]]
+name = "dot-product"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "bytemuck",
+ "cargo-gpu-install",
+ "dot-product-shader",
+ "env_logger",
+ "flume",
+ "glam",
+ "pollster",
+ "raw-window-handle",
+ "wgpu",
+ "winit",
+]
+
+[[package]]
+name = "dot-product-shader"
+version = "0.1.0"
+dependencies = [
+ "bytemuck",
+ "glam",
+ "spirv-std",
+]
+
+[[package]]
 name = "downcast-rs"
 version = "1.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"

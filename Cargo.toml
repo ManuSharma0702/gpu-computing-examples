@@ -1,7 +1,9 @@
 [workspace]
 members = [
     "single-array/single-array",
-    "single-array/single-array-shader"
+    "single-array/single-array-shader",
+    "dot-product/dot-product",
+    "dot-product/dot-product-shader"
 ]
 resolver = "3"
 

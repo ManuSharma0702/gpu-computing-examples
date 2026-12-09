@@ -21,6 +21,6 @@ pub fn main() -> anyhow::Result<()> {
     let compile_result = builder.build()?;
     let artifact = compile_result.module.unwrap_single();
 
-    println!("cargo::rustc-env=SHADER_WGSL_PATH={}", artifact.display());
+    println!("cargo::rustc-env=SINGLE_ARRAY_SHADER_WGSL_PATH={}", artifact.display());
     Ok(())
 }
