@@ -33,8 +33,8 @@ async fn run() {
                 binding: 1,
                 count: None,
                 visibility: wgpu::ShaderStages::COMPUTE,
-                ty: wgpu::BindingType::Buffer { ty: 
-                    wgpu::BufferBindingType::Storage { read_only: false }, 
+                ty: wgpu::BindingType::Buffer { 
+                    ty: wgpu::BufferBindingType::Storage { read_only: false }, 
                     has_dynamic_offset: false, 
                     min_binding_size: None 
                 }
