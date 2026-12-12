@@ -3,7 +3,9 @@ members = [
     "single-array/single-array",
     "single-array/single-array-shader",
     "dot-product/dot-product",
-    "dot-product/dot-product-shader"
+    "dot-product/dot-product-shader",
+    "matrix-multiplication/matrix-multiplication",
+    "matrix-multiplication/matrix-multiplication-shader"
 ]
 resolver = "3"
 

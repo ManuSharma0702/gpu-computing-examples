@@ -1126,6 +1126,32 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
+name = "matrix-multiplication"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "bytemuck",
+ "cargo-gpu-install",
+ "env_logger",
+ "flume",
+ "glam",
+ "matrix-multiplication-shader",
+ "pollster",
+ "raw-window-handle",
+ "wgpu",
+ "winit",
+]
+
+[[package]]
+name = "matrix-multiplication-shader"
+version = "0.1.0"
+dependencies = [
+ "bytemuck",
+ "glam",
+ "spirv-std",
+]
+
+[[package]]
 name = "memchr"
 version = "2.8.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
