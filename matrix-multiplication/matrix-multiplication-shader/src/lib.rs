@@ -6,7 +6,14 @@ use spirv_std::{arch::workgroup_memory_barrier_with_group_sync, spirv};
 
 const WG_DIM: usize = 8;
 
-const MAX_SIZE: usize = 1024;
+#[repr(C)]
+pub struct MatrixDimensions {
+    common_size: u32,
+    input1_rows: u32,
+    input2_cols: u32,
+}
+
+const MAX_SIZE: usize = 256;
 
 #[spirv(compute(threads(8, 8, 1)))]
 pub fn matrix_mult(
@@ -18,17 +25,14 @@ pub fn matrix_mult(
     //pass the second array as transposed
     #[spirv(storage_buffer, descriptor_set = 0, binding = 1)] input2: &[u32],
     #[spirv(storage_buffer, descriptor_set = 0, binding = 2)] result: &mut [u32],
-    #[spirv(push_constant)] common_size: &u32,
-    #[spirv(push_constant)] input1_rows: &u32,
-    //transposed
-    #[spirv(push_constant)] input2_cols: &u32,
+    #[spirv(push_constant)] dimensions: &MatrixDimensions,
 ) {
     let tid_x = local_id.x as usize;
     let tid_y = local_id.y as usize;
 
-    let n = *common_size as usize;
-    let input1_rows = *input1_rows as usize;
-    let input2_cols = *input2_cols as usize;
+    let n = dimensions.common_size as usize;
+    let input1_rows = dimensions.input1_rows as usize;
+    let input2_cols = dimensions.input2_cols as usize;
     let chunk_size = n.div_ceil(8);
 
     // A: 64 X threads cooperate to load one row.
